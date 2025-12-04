@@ -8,11 +8,10 @@ module.exports = function (req, res, next) {
   }
 
   try {
-    // Token format typically: "Bearer <token>"
     const actualToken = token.replace("Bearer ", "").trim();
-
     const decoded = jwt.verify(actualToken, process.env.JWT_SECRET);
-    req.user = decoded;
+
+    req.user = decoded; // contains { id: ... }
     next();
   } catch (err) {
     console.error("Auth error:", err);

@@ -5,15 +5,10 @@ const { generateToken } = require("../utils/jwt");
 async function registerUser(name, email, password) {
   const existing = await User.findOne({ email });
   if (existing) throw new Error("Email already exists");
-  
+
   const passwordHash = await bcrypt.hash(password, 10);
 
-  const user = new User({
-    name,
-    email,
-    passwordHash,
-  });
-
+  const user = new User({ name, email, passwordHash });
   await user.save();
 
   const token = generateToken({ id: user._id });
