@@ -7,6 +7,8 @@ const authRoutes = require("./routes/auth");
 const documentRoutes = require("./routes/documents");
 const resumeRoutes = require("./routes/resume");
 
+app.use("/api/resume", resumeRoutes);
+
 const app = express();
 app.use(express.json());
 
